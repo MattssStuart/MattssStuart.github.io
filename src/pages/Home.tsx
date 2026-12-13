@@ -2,14 +2,6 @@ import { Link } from 'react-router'
 import { chapters, footnotes } from '../content/site.ts'
 import './Home.css'
 
-function FootnoteRef({ n }: { n: number }) {
-  return (
-    <a className="footnote-ref" href={`#fn${n}`} aria-label={`Footnote ${n}`}>
-      {n}
-    </a>
-  )
-}
-
 function Home() {
   return (
     <div className="home">
@@ -17,14 +9,6 @@ function Home() {
         <h1 className="home-name">Matthew Stuart</h1>
         <p className="home-tagline">
           BScHons in Computer Science · Stellenbosch University
-        </p>
-        <p className="home-intro">
-          <span className="drop-cap">W</span>elcome. [A FEW SENTENCES ABOUT WHO
-          YOU ARE, WHAT YOU STUDY AND WHAT YOU LIKE TO BUILD.] My full record is
-          in my curriculum vitae
-          <FootnoteRef n={1} />, my code lives on GitHub
-          <FootnoteRef n={2} /> and I am always happy to connect on LinkedIn
-          <FootnoteRef n={3} />.
         </p>
       </section>
 

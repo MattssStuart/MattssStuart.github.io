@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { chapters } from '../content/site.ts'
-import type { FlipRef } from './ChapterLayout.tsx'
+import type { FlipRef } from './pageSwap.ts'
 
 type RunningHeadProps = {
   current?: string

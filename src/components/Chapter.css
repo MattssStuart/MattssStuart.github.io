@@ -27,11 +27,29 @@
 
 /* Titles that slide between the header and the chapter opener */
 .flip {
-  transform-origin: top left;
+  transform-origin: left center;
 }
 
-.chapter-body {
+/* Stand-in that carries a title's old look across while the new one fades in */
+.flip-ghost {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+/* The old chapter and the new chapter share one spot while the old one fades out */
+.chapter-swap {
   flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chapter-swap > * {
+  grid-area: 1 / 1;
+  min-width: 0;
 }
 
 .chapter-opener {
@@ -61,22 +79,24 @@
   color: var(--muted);
 }
 
-.chapter-stack {
-  display: grid;
-}
-
-/* Old and new content share the same spot while one fades into the other */
-.chapter-stack > * {
-  grid-area: 1 / 1;
-  min-width: 0;
-}
-
-.chapter-leave {
+.chapter-body.is-leaving {
   pointer-events: none;
   animation: chapter-leave 0.45s ease both;
 }
 
-.chapter-arrive {
+/* The copy of the old chapter stays still while it fades, its title is already flying up to the header */
+.chapter-body.is-leaving * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.chapter-body.is-leaving .flip {
+  visibility: hidden;
+}
+
+/* The title flies into place while the label and content fade in around it */
+.chapter-swap.is-arriving .chapter-label,
+.chapter-swap.is-arriving .chapter-content {
   animation: chapter-arrive 0.8s ease 0.6s both;
 }
 
@@ -103,8 +123,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chapter-leave,
-  .chapter-arrive {
+  .chapter-body.is-leaving,
+  .chapter-swap.is-arriving .chapter-label,
+  .chapter-swap.is-arriving .chapter-content {
     animation: none;
   }
 }
@@ -131,10 +152,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 40px;
-}
-
-.folio {
-  font-style: italic;
 }
 
 @media (max-width: 640px) {

@@ -1,0 +1,96 @@
+/* Old and new content are measured the same way so nothing jumps when they swap */
+.crossfade,
+.crossfade > * {
+  display: flow-root;
+}
+
+.crossfade {
+  position: relative;
+}
+
+/* Hides whatever spills past the box while it eases to the size of the new content */
+.crossfade.is-swapping {
+  overflow: clip;
+  overflow-clip-margin: 12px;
+}
+
+/* The old content fades out first without taking up space, then the new content fades in */
+.crossfade-leave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: crossfade-leave 0.4s ease-in both;
+}
+
+.crossfade-arrive {
+  animation: crossfade-arrive 0.75s ease-out 0.35s both;
+}
+
+/* Sliding moves both contents sideways together, the next one comes in from the right */
+.crossfade.is-slide.is-swapping {
+  overflow-clip-margin: 0px;
+}
+
+.crossfade.is-slide .crossfade-leave {
+  animation: crossfade-slide-out 0.9s cubic-bezier(0.33, 0, 0.2, 1) both;
+}
+
+.crossfade.is-slide .crossfade-arrive {
+  animation: crossfade-slide-in 0.9s cubic-bezier(0.33, 0, 0.2, 1) both;
+}
+
+@keyframes crossfade-leave {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes crossfade-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes crossfade-slide-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0.4;
+    transform: translateX(calc(var(--direction) * var(--slide) * -1));
+  }
+}
+
+@keyframes crossfade-slide-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(calc(var(--direction) * var(--slide)));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crossfade-leave,
+  .crossfade-arrive,
+  .crossfade.is-slide .crossfade-leave,
+  .crossfade.is-slide .crossfade-arrive {
+    animation: none;
+  }
+}

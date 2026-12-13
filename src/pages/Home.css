@@ -16,6 +16,8 @@
 
 .home-cover {
   justify-content: center;
+  align-items: center;
+  text-align: center;
   border-right: 1px solid var(--rule);
 }
 
@@ -34,28 +36,6 @@
   white-space: nowrap;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-.home-intro {
-  margin: 40px 0 0;
-  font-size: 21px;
-  line-height: 1.7;
-  max-width: 26em;
-}
-
-.drop-cap {
-  float: left;
-  font-size: 70px;
-  line-height: 0.82;
-  padding: 8px 10px 0 0;
-  color: var(--accent);
-}
-
-.footnote-ref {
-  font-size: 0.62em;
-  vertical-align: super;
-  line-height: 0;
-  padding: 0 1px;
 }
 
 .contents {

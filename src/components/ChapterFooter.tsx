@@ -1,6 +1,6 @@
 import { footnotes } from '../content/site.ts'
 
-function ChapterFooter({ folio }: { folio?: number }) {
+function ChapterFooter() {
   return (
     <footer className="chapter-footer">
       <div className="footnotes-rule" aria-hidden="true" />
@@ -22,7 +22,6 @@ function ChapterFooter({ folio }: { folio?: number }) {
             </li>
           ))}
         </ol>
-        {folio ? <span className="folio">{folio}</span> : null}
       </div>
     </footer>
   )

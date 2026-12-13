@@ -9,6 +9,7 @@ export type ModuleResult = {
 
 export type ResultTable = {
   heading: string
+  hideHeading?: boolean
   rows: ModuleResult[]
 }
 
@@ -24,6 +25,8 @@ export type EducationEntry = {
   place: string
   notes: string[]
   views: EducationView[]
+  honour?: string
+  alignToTabs?: boolean
 }
 
 const distinction = (name: string, mark: string, subtitle?: string): ModuleResult => ({
@@ -34,19 +37,15 @@ const distinction = (name: string, mark: string, subtitle?: string): ModuleResul
   distinction: true,
 })
 
-const inProgress = (name: string, subtitle?: string): ModuleResult => ({
-  name,
-  subtitle,
-  note: 'in progress',
-})
-
-export const honoursAverage = '90.5%'
+// Weighted by credits, the thesis is 32 credits and every other module is 16
+export const honoursAverage = '85.75%'
 
 export const education: EducationEntry[] = [
   {
     stage: 'Postgraduate',
-    dates: '2026, current',
+    dates: '2026',
     title: 'BScHons Computer Science',
+    honour: 'Cum Laude',
     place: 'Stellenbosch University',
     notes: [
       'Honours thesis on migrating the Stellenbosch University yearbook from Microsoft Word to Typst, supervised by Steve Kroon.',
@@ -56,16 +55,16 @@ export const education: EducationEntry[] = [
         label: 'Honours',
         tables: [
           {
-            heading: 'Honours modules, 2026',
+            heading: 'Honours modules',
             rows: [
               distinction('Vulnerability Detection and Discovery 716', '96%'),
               distinction('Digital Image Processing 793', '95%'),
               distinction('Artificial Intelligence 791', '91%'),
+              distinction('Computer Vision 792', '82%'),
               distinction('Software Verification and Analysis 796', '80%'),
-              inProgress('Machine Learning 741'),
-              inProgress('Computer Vision 792'),
-              inProgress('Project in Computer Science 771', 'Honours thesis'),
-              { name: 'Average to date', mark: honoursAverage, emphasis: true },
+              distinction('Machine Learning 741', '76%'),
+              distinction('Project in Computer Science 771', '83%', 'Honours thesis'),
+              { name: 'Weighted average', mark: honoursAverage, emphasis: true },
             ],
           },
         ],
@@ -74,6 +73,7 @@ export const education: EducationEntry[] = [
   },
   {
     stage: 'Undergraduate',
+    alignToTabs: true,
     dates: '2023 – 2025',
     title: 'BSc Computer Science',
     place: 'Stellenbosch University',
@@ -146,12 +146,17 @@ export const education: EducationEntry[] = [
         tables: [
           {
             heading: 'Distinctions, 2023 – 2025',
+            hideHeading: true,
             rows: [
-              distinction('Computer Science 343', '86%', 'Databases and Web Centric Programming'),
-              distinction('Music Technology 222', '79%', 'Acoustics and Sound Synthesis'),
-              distinction('Computer Science 313', '77%', 'Computer Networks'),
-              distinction('Economics 244', '77%', 'International Trade and Finance'),
-              distinction('Computer Science 344', '76%', 'Program Design'),
+              {
+                name: 'Computer Science 343',
+                subtitle: 'Databases and Web Centric Programming',
+                mark: '86%',
+              },
+              { name: 'Music Technology 222', subtitle: 'Acoustics and Sound Synthesis', mark: '79%' },
+              { name: 'Computer Science 313', subtitle: 'Computer Networks', mark: '77%' },
+              { name: 'Economics 244', subtitle: 'International Trade and Finance', mark: '77%' },
+              { name: 'Computer Science 344', subtitle: 'Program Design', mark: '76%' },
             ],
           },
         ],

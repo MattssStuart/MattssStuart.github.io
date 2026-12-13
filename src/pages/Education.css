@@ -20,14 +20,42 @@
   min-width: 0;
 }
 
+/* The award sits beside the degree title, and beside the university on small screens */
+.education-heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'title honour'
+    'place place';
+  align-items: center;
+  column-gap: 20px;
+}
+
 .education-title {
+  grid-area: title;
   margin: 0;
   font-size: 34px;
   line-height: 1.15;
   font-weight: 400;
 }
 
+/* Gold award framed like a stamp and centred on the line beside it */
+.education-honour {
+  grid-area: honour;
+  justify-self: start;
+  padding: 7px 14px 6px;
+  border: 1px solid var(--gold);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
 .education-place {
+  grid-area: place;
   margin: 6px 0 0;
   font-size: 19px;
   font-style: italic;
@@ -46,6 +74,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 28px;
+}
+
+/* A light rule under the year options sets them apart from the results */
+.education-switch:not(.is-large) {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(38, 35, 31, 0.14);
 }
 
 .education-switch.is-large {
@@ -80,25 +114,14 @@
   background-size: 100% 1px;
 }
 
-/* Soft fade when switching what is shown */
-.education-fade {
-  animation: education-fade 0.5s ease both;
+/* Tables stretch to the width of the tab row so marks line up with its right edge */
+.education-views.is-aligned {
+  display: grid;
+  grid-template-columns: max-content;
 }
 
-@keyframes education-fade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .education-fade {
-    animation: none;
-  }
+.education-views.is-aligned .result-table {
+  max-width: none;
 }
 
 .result-tables {
@@ -127,11 +150,23 @@
   padding: 0;
 }
 
+/* Names, marks and notes each keep to their own column so every row lines up */
+.result-rows:not(.index-rows) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+}
+
+.result-rows.has-notes {
+  grid-template-columns: minmax(0, 1fr) auto minmax(2.6em, auto);
+}
+
 .result-row {
-  display: flex;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
   align-items: baseline;
-  gap: 10px;
-  padding: 6px 0;
+  padding: 10px 0;
   font-size: 18px;
 }
 
@@ -139,8 +174,30 @@
   font-weight: 500;
 }
 
+/* The dotted leader runs along the first line of the name and the text covers it, so it starts where that line ends */
+.result-name {
+  position: relative;
+}
+
+.result-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.78em;
+  border-bottom: 1px dotted rgba(38, 35, 31, 0.35);
+}
+
+.result-name > span {
+  position: relative;
+  z-index: 1;
+  padding-right: 10px;
+  background: var(--paper);
+  box-decoration-break: clone;
+}
+
 .result-subtitle {
-  display: block;
+  grid-column: 1;
   font-size: 14px;
   font-weight: 400;
   color: var(--muted);
@@ -189,42 +246,70 @@
 }
 
 .result-mark {
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
 .result-note {
-  width: 92px;
-  text-align: right;
   font-size: 15px;
   font-style: italic;
   color: var(--muted);
 }
 
 .result-note.is-distinction {
-  color: var(--accent);
+  color: var(--gold-light);
 }
 
-/* Grades start at the same point so the letters line up and any star sits after them */
-.result-note.is-grade {
-  width: 36px;
-  padding-left: 14px;
-  text-align: left;
+@media (max-width: 760px) {
+  .education-views.is-aligned {
+    display: block;
+  }
 }
 
 @media (max-width: 640px) {
+  .education-switch {
+    justify-content: center;
+  }
+
+  .education-switch:not(.is-large) {
+    border-top: 1px solid rgba(38, 35, 31, 0.14);
+  }
+
   .education-dates {
     flex-basis: auto;
     padding-top: 0;
   }
 
-  .result-note {
-    width: auto;
-    min-width: 24px;
+  .result-rows:not(.index-rows) {
+    column-gap: 10px;
   }
 
-  .result-note.is-grade {
-    width: 32px;
-    padding-left: 8px;
+  .result-row {
+    font-size: 17px;
+  }
+
+  .result-note {
+    font-size: 14px;
+  }
+
+  .education-heading {
+    grid-template-areas:
+      'title title'
+      'place honour';
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  .education-heading .education-honour {
+    margin-top: 6px;
+  }
+
+  .education-title {
+    font-size: 30px;
+  }
+
+  .education-honour {
+    font-size: 13px;
   }
 
   /* On small screens the module title drops under its code */

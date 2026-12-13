@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Crossfade from '../components/Crossfade.tsx'
 import { education } from '../content/education.ts'
 import type { EducationEntry, ResultTable } from '../content/education.ts'
 import './Education.css'
@@ -52,27 +53,28 @@ function Results({ table }: { table: ResultTable }) {
     )
   }
 
+  // Leave out the note column when no row in the table has one
+  const hasNotes = table.rows.some((row) => row.note)
+
   return (
     <div className="result-table">
-      <h3 className="result-heading">{table.heading}</h3>
-      <ul className="result-rows">
+      {table.hideHeading ? null : <h3 className="result-heading">{table.heading}</h3>}
+      <ul
+        className={hasNotes ? 'result-rows has-notes' : 'result-rows'}
+        aria-label={table.hideHeading ? table.heading : undefined}
+      >
         {table.rows.map((row) => (
           <li key={row.name} className={row.emphasis ? 'result-row is-emphasis' : 'result-row'}>
-            <span>
-              {row.name}
-              {row.subtitle ? <span className="result-subtitle">{row.subtitle}</span> : null}
+            <span className="result-name">
+              <span>{row.name}</span>
             </span>
-            <span className="result-leader" aria-hidden="true" />
             <span className="result-mark">{row.mark}</span>
-            <span
-              className={[
-                'result-note',
-                row.distinction ? 'is-distinction' : '',
-                row.note && row.note.length <= 2 ? 'is-grade' : '',
-              ].join(' ')}
-            >
-              {row.note}
-            </span>
+            {hasNotes ? (
+              <span className={row.distinction ? 'result-note is-distinction' : 'result-note'}>
+                {row.note}
+              </span>
+            ) : null}
+            {row.subtitle ? <span className="result-subtitle">{row.subtitle}</span> : null}
           </li>
         ))}
       </ul>
@@ -82,41 +84,38 @@ function Results({ table }: { table: ResultTable }) {
 
 function Entry({ entry }: { entry: EducationEntry }) {
   const [viewIndex, setViewIndex] = useState(0)
-  // Only fade when someone switches views, not when the page first appears
-  const [switched, setSwitched] = useState(false)
   const view = entry.views[viewIndex]
-
-  const selectView = (index: number) => {
-    setViewIndex(index)
-    setSwitched(true)
-  }
 
   return (
     <section className="education-entry">
       <div className="education-dates">{entry.dates}</div>
       <div className="education-detail">
-        <h2 className="education-title">{entry.title}</h2>
-        <p className="education-place">{entry.place}</p>
+        <div className="education-heading">
+          <h2 className="education-title">{entry.title}</h2>
+          {entry.honour ? <span className="education-honour">{entry.honour}</span> : null}
+          <p className="education-place">{entry.place}</p>
+        </div>
         {entry.notes.map((note) => (
           <p key={note} className="education-note">
             {note}
           </p>
         ))}
-        {entry.views.length > 1 ? (
-          <Switch
-            label={`${entry.stage} results`}
-            options={entry.views.map((option) => option.label)}
-            selected={viewIndex}
-            onSelect={selectView}
-          />
-        ) : null}
-        <div
-          key={view.label}
-          className={switched ? 'result-tables education-fade' : 'result-tables'}
-        >
-          {view.tables.map((table) => (
-            <Results key={table.heading} table={table} />
-          ))}
+        <div className={entry.alignToTabs ? 'education-views is-aligned' : 'education-views'}>
+          {entry.views.length > 1 ? (
+            <Switch
+              label={`${entry.stage} results`}
+              options={entry.views.map((option) => option.label)}
+              selected={viewIndex}
+              onSelect={setViewIndex}
+            />
+          ) : null}
+          <Crossfade id={view.label} index={viewIndex} slide>
+            <div className="result-tables">
+              {view.tables.map((table) => (
+                <Results key={table.heading} table={table} />
+              ))}
+            </div>
+          </Crossfade>
         </div>
       </div>
     </section>
@@ -125,13 +124,7 @@ function Entry({ entry }: { entry: EducationEntry }) {
 
 function Education() {
   const [stageIndex, setStageIndex] = useState(0)
-  const [switched, setSwitched] = useState(false)
   const entry = education[stageIndex]
-
-  const selectStage = (index: number) => {
-    setStageIndex(index)
-    setSwitched(true)
-  }
 
   return (
     <>
@@ -139,12 +132,12 @@ function Education() {
         label="Stage of study"
         options={education.map((option) => option.stage)}
         selected={stageIndex}
-        onSelect={selectStage}
+        onSelect={setStageIndex}
         large
       />
-      <div key={entry.stage} className={switched ? 'education-fade' : undefined}>
+      <Crossfade id={entry.stage}>
         <Entry entry={entry} />
-      </div>
+      </Crossfade>
     </>
   )
 }

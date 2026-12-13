@@ -145,3 +145,69 @@
     opacity: 0;
   }
 }
+
+/* On phones the fold runs across the middle, so the page turns from top to bottom */
+@media (max-width: 760px) {
+  /* Going forward, the top half of the old page falls down over the bottom half */
+  .book-forward .book-stay,
+  .book-forward .book-leaf-back {
+    clip-path: inset(50% 0 0 0);
+  }
+
+  .book-forward .book-leaf-front {
+    clip-path: inset(0 0 50% 0);
+    transform: rotateX(0deg);
+  }
+
+  .book-forward .book-leaf-back {
+    transform: rotateX(180deg);
+  }
+
+  .book-forward.is-turning .book-leaf-front {
+    transform: rotateX(-180deg);
+  }
+
+  /* Going back, the bottom half of the old page lifts up over the top half */
+  .book-back .book-stay,
+  .book-back .book-leaf-back {
+    clip-path: inset(0 0 50% 0);
+  }
+
+  .book-back .book-leaf-front {
+    clip-path: inset(50% 0 0 0);
+    transform: rotateX(0deg);
+  }
+
+  .book-back .book-leaf-back {
+    transform: rotateX(-180deg);
+  }
+
+  .book-back.is-turning .book-leaf-front {
+    transform: rotateX(180deg);
+  }
+
+  .is-turning .book-leaf-back {
+    transform: rotateX(0deg);
+  }
+
+  /* Shadow the lifted page casts beside the fold */
+  .book-forward .book-under .book-shade,
+  .book-back .book-stay .book-shade {
+    background: linear-gradient(
+      to top,
+      transparent 50%,
+      rgba(38, 35, 31, 0.28) 50%,
+      transparent 72%
+    );
+  }
+
+  .book-back .book-under .book-shade,
+  .book-forward .book-stay .book-shade {
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(38, 35, 31, 0.28) 50%,
+      transparent 72%
+    );
+  }
+}
